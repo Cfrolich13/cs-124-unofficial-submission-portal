@@ -1,0 +1,5 @@
+Timestamp,Project title,Made by,Short description,YouTube link,Demo link,Hours spent,Hide
+12/1/2026 23:58:41,Campus Bites,Sample Student,"An Android app that tracks which dining halls have the shortest lines right now, built with Kotlin and a lot of trips to the dining halls to test it.",https://youtu.be/aaaaaaaaaaa,https://example.com,86,
+12/2/2026 0:00:15,Off-Peak Planner,"Sample Student, Another Student","Plans your study sessions around when the library is quietest. Includes a ""focus mode"" that is mostly just a very large timer.",https://www.youtube.com/watch?v=bbbbbbbbbbb,,54,
+12/1/2026 21:12:03,Recipe Roulette,Sample Student,Spin the wheel and get a recipe you can actually make with what's in a dorm fridge.,https://youtu.be/ccccccccccc,,,
+12/1/2026 22:40:00,Hidden test row,Moderator,This row is hidden by the Hide column and should not appear.,https://youtu.be/ddddddddddd,,,yes

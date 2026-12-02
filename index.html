@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off By One · CS 124 Showcase</title>
+<meta name="description" content="An array of final projects. Every index included, even the last one.">
+<meta property="og:title" content="Off By One">
+<meta property="og:description" content="An array of final projects. Every index included, even the last one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:#ffffff;--ink:#15161a;--mute:#5d616b;--line:#e3e4e8;--card:#ffffff;--soft:#f6f7f9;
+  --band:#17191e;--bandink:#f3f4f6;--bandmute:#b9bdc7;--red:#e5432d;--redink:#c4321e;--screen:#0f1013}
+@media(prefers-color-scheme:dark){:root{--bg:#121317;--ink:#eceef2;--mute:#a2a7b2;--line:#2a2c33;--card:#1a1c21;--soft:#1a1c21;--redink:#ff7a66}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+header{background:var(--band);color:var(--bandink)}
+.kicker{font-size:14px;color:var(--bandmute);margin:0 0 12px}
+.kicker b{color:#fff;font-weight:600}
+h1{font-size:clamp(44px,7vw,76px);line-height:1;font-weight:800;letter-spacing:-.01em}
+h1 .idx{color:var(--red)}
+.sub{font:600 clamp(19px,2.2vw,24px)/1.3 Archivo,sans-serif;color:#fff;margin:14px 0 0;max-width:34ch}
+.lede{color:#c9ccd4;max-width:62ch;margin:14px 0 0}
+.hrow{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:end;justify-content:space-between;margin-top:30px}
+.stats{display:flex;gap:32px;flex-wrap:wrap}
+.stat b{display:block;font:800 clamp(28px,3.4vw,40px)/1 Archivo,sans-serif;color:#fff}
+.stat span{font-size:13px;color:var(--bandmute)}
+.btn{font:600 16px/1 Inter,sans-serif;border-radius:999px;min-height:44px;padding:0 20px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.primary{background:var(--red);color:#fff}.primary:hover{background:#cf3722}
+.ghost{background:transparent;color:inherit;border-color:var(--line)}.ghost:hover{border-color:var(--mute)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.notice{background:var(--soft);border-bottom:1px solid var(--line);padding:12px max(5vw,16px);font-size:14px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.bar h2{font-size:28px}
+.sort{display:flex;gap:6px;flex-wrap:wrap}
+.sort button{font:500 14px Inter,sans-serif;min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer;background:transparent;color:var(--mute);border:1px solid var(--line)}
+.sort button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.screen{position:relative;aspect-ratio:16/9;background:var(--screen);overflow:hidden}
+.screen button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.screen button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.screen img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .2s}
+.screen button:hover img{opacity:1}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.idxtag{position:absolute;top:12px;left:12px;font:500 13px "JetBrains Mono",monospace;color:#fff;background:rgba(15,16,19,.75);padding:4px 9px;border-radius:6px}
+.play{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s}
+.play svg{width:24px;height:24px;margin-left:4px}
+.screen button:hover .play{transform:scale(1.08)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:21px;line-height:1.15;font-weight:800;overflow-wrap:anywhere}
+.by{font-size:14px;color:var(--mute);margin:0}
+.desc{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:auto;padding-top:10px}
+.meta .btn{min-height:40px;font-size:14px;padding:0 16px}
+.meta a.yt{font-size:14px;color:var(--mute)}
+.hrs{font-size:13px;color:var(--mute);margin-left:auto;white-space:nowrap}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:40px 24px;text-align:center;color:var(--mute)}
+.empty h3{color:var(--ink);font-size:22px;margin-bottom:6px}
+.status{font-size:15px;color:var(--mute);margin:0 0 16px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0}
+[hidden]{display:none!important}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.hrow{align-items:start}}
+@media(prefers-reduced-motion:reduce){.play,.screen img{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p class="kicker"><b id="course">CS 124</b> · <span id="term">Fall 2026</span> · the unofficial showcase</p>
+    <h1>Off By One</h1>
+    <p class="sub">An array of final projects. Every index included, even the last one.</p>
+    <p class="lede">Missed the deadline by one minute, one second, or one slow upload? Or just want more eyes on your work? Either way, you’re in. No grades, no awards, just a semester of projects and people who want to see them.</p>
+    <div class="hrow">
+      <div class="stats">
+        <div class="stat"><b id="nProj" class="mono">0</b><span class="mono">projects.length</span></div>
+        <div class="stat" id="hrStat" hidden><b id="nHrs">0</b><span>hours of work logged</span></div>
+      </div>
+      <a class="btn primary" id="add" href="#" target="_blank" rel="noopener">Add your project</a>
+    </div>
+  </div>
+</header>
+
+<div class="notice" id="sampleNote" hidden><div class="wrap">These are sample projects. Real ones appear once the Google Form is connected in <span class="mono">config.js</span>.</div></div>
+
+<main class="band">
+  <div class="wrap">
+    <div class="bar">
+      <h2>Now showing</h2>
+      <div class="sort" role="group" aria-label="Sort projects">
+        <button type="button" data-s="new" aria-pressed="true">Newest</button>
+        <button type="button" data-s="old" aria-pressed="false">Oldest</button>
+        <button type="button" data-s="az" aria-pressed="false">A–Z</button>
+        <button type="button" data-s="hrs" aria-pressed="false">Most hours</button>
+      </div>
+    </div>
+    <p class="status" id="status" role="status">Loading projects…</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer class="band"><div class="wrap"><p>Student-run and not affiliated with the official course. No deadlines were enforced in the making of this page.</p></div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+const C = window.OFF_BY_ONE || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl = u => /^https:\/\/[^\s<>"']+\.[^\s<>"']+$/.test(String(u || '').trim());
+const ytId = u => {
+  const m = String(u || '').trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})(?:[?&#/].*)?$/);
+  return m ? m[1] : null;
+};
+const PLAY = '<span class="play"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 3.5v17l15-8.5z"/></svg></span>';
+
+// RFC 4180 CSV parser (handles quotes, escaped quotes, commas and newlines in fields)
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(f); rows.push(row); row = []; f = '';
+    } else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim() !== ''));
+}
+
+// Match columns by header keywords, so question order in the form doesn't matter
+function toProjects(rows) {
+  if (rows.length < 2) return [];
+  const h = rows[0].map(x => x.toLowerCase());
+  const col = (...keys) => h.findIndex(x => keys.some(k => x.includes(k)));
+  const ix = {time: col('timestamp'), title: col('title'), by: col('made by', 'team', 'name'), desc: col('description'),
+              yt: col('youtube', 'video'), demo: col('demo'), hours: col('hour'), hide: col('hide')};
+  return rows.slice(1).map((r, n) => {
+    const g = k => ix[k] >= 0 ? (r[ix[k]] || '').trim() : '';
+    const hours = Math.round(parseFloat(g('hours')));
+    const t = Date.parse(g('time'));
+    return {title: g('title').slice(0, 120), by: g('by').slice(0, 120), desc: g('desc').slice(0, 500),
+            yt: ytId(g('yt')), demo: okUrl(g('demo')) ? g('demo') : '',
+            hours: hours > 0 && hours <= 1000 ? hours : null, t: Number.isFinite(t) ? t : n, n,
+            hidden: /^(y|yes|true|x|1|hide)$/i.test(g('hide'))};
+  }).filter(p => !p.hidden && p.title && p.yt);
+}
+
+let projects = [], sortBy = 'new';
+
+function render() {
+  const list = projects.slice();
+  if (sortBy === 'az') list.sort((a, b) => a.title.localeCompare(b.title));
+  else if (sortBy === 'hrs') list.sort((a, b) => (b.hours || 0) - (a.hours || 0));
+  else if (sortBy === 'old') list.sort((a, b) => a.t - b.t);
+  else list.sort((a, b) => b.t - a.t);
+  const total = list.reduce((s, p) => s + (p.hours || 0), 0);
+  $('nProj').textContent = list.length;
+  $('nHrs').textContent = total.toLocaleString();
+  $('hrStat').hidden = total === 0;
+  if (!list.length) {
+    $('grid').innerHTML = '<div class="empty"><h3>Index 0 is still open</h3><p>Be the first to add your project. This portal stays open past midnight.</p></div>';
+    return;
+  }
+  $('grid').innerHTML = list.map((p, i) => {
+    const watch = 'https://www.youtube.com/watch?v=' + p.yt;
+    return `<article class="card">
+      <div class="screen">
+        <button type="button" data-yt="${p.yt}" aria-label="Play video: ${esc(p.title)}">
+          <img src="https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">${PLAY}
+        </button>
+        <span class="idxtag">[${i}]</span>
+      </div>
+      <div class="body">
+        <h3>${esc(p.title)}</h3>
+        ${p.by ? `<p class="by">by ${esc(p.by)}</p>` : ''}
+        <p class="desc">${esc(p.desc)}</p>
+        <div class="meta">
+          ${p.demo ? `<a class="btn primary" href="${esc(p.demo)}" target="_blank" rel="noopener">Try the demo</a>` : ''}
+          <a class="yt" href="${watch}" target="_blank" rel="noopener">Open on YouTube</a>
+          ${p.hours ? `<span class="hrs">${p.hours} hours</span>` : ''}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+// Load the YouTube player only when someone clicks play (keeps the page fast)
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('button[data-yt]'); if (!b) return;
+  const id = b.dataset.yt; if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  f.title = b.getAttribute('aria-label') || 'Project video';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  b.replaceWith(f);
+});
+document.querySelector('.sort').addEventListener('click', e => {
+  const b = e.target.closest('button[data-s]'); if (!b) return;
+  sortBy = b.dataset.s;
+  document.querySelectorAll('.sort button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render();
+});
+
+if (C.course) $('course').textContent = C.course;
+if (C.term) $('term').textContent = C.term;
+if (okUrl(C.formUrl)) $('add').href = C.formUrl;
+else $('add').hidden = true;
+
+const live = okUrl(C.sheetCsvUrl);
+const src = live ? C.sheetCsvUrl + (C.sheetCsvUrl.includes('?') ? '&' : '?') + 't=' + Date.now() : 'sample.csv';
+$('sampleNote').hidden = live;
+fetch(src, {cache: 'no-store'})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(t => { projects = toProjects(parseCSV(t)); $('status').hidden = true; render(); })
+  .catch(() => { $('status').textContent = 'Couldn’t load the projects right now. Try refreshing in a minute.'; render(); });
+}
+</script>
+</body>
+</html>
